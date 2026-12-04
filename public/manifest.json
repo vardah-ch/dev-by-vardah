@@ -1,0 +1,23 @@
+﻿{
+    "icons":  [
+                  {
+                      "purpose":  "any",
+                      "type":  "image/png",
+                      "sizes":  "192x192",
+                      "src":  "/icon-192x192.png"
+                  },
+                  {
+                      "purpose":  "any",
+                      "type":  "image/png",
+                      "sizes":  "512x512",
+                      "src":  "/icon-512x512.png"
+                  }
+              ],
+    "description":  "Web application",
+    "background_color":  "#ffffff",
+    "theme_color":  "#000000",
+    "name":  "dev-by-vardah",
+    "start_url":  "/",
+    "display":  "standalone",
+    "short_name":  "dev-by-varda"
+}
