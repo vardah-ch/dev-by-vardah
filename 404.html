@@ -4,21 +4,43 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page not found · dev by Vardah</title>
+<meta name="description" content="This page does not exist.">
+<meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@1,300&family=Manrope:wght@500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-body{margin:0;min-height:100svh;display:grid;place-items:center;background:#FBF7F1;color:#2A1A24;font:16px/1.6 "Manrope",system-ui,sans-serif;text-align:center;padding:24px}
-h1{font:italic 300 clamp(4rem,14vw,9rem)/1 "Fraunces",Georgia,serif;color:#6E1F33;margin:0}
-p{color:#6B5560;margin:12px 0 28px}
-a{display:inline-block;background:#3E2037;color:#FBF7F1;text-decoration:none;padding:14px 26px;border-radius:999px;font-weight:600}
-a:focus-visible{outline:3px solid #6E1F33;outline-offset:3px}
+:root{--night:#1B0E19;--plum:#3E2037;--burgundy:#6E1F33;--ivory:#FBF7F1;--card:#FFFDFA;--ink:#2A1A24;--muted:#6B5560;--line:rgba(62,32,55,.14);--ease:cubic-bezier(.2,0,0,1)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ivory);color:var(--ink);font:400 1rem/1.7 "Manrope",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--burgundy)}
+:focus-visible{outline:3px solid var(--burgundy);outline-offset:3px;border-radius:8px}
+.top{border-bottom:1px solid var(--line)}
+.top .in,main{max-width:760px;margin:0 auto;padding:0 24px}
+.top .in{display:flex;justify-content:space-between;align-items:center;height:72px}
+.brand{font-weight:800;color:var(--plum);text-decoration:none;font-size:1.25rem;letter-spacing:-.02em}
+.brand span{color:var(--burgundy)}
+main{padding-top:56px;padding-bottom:96px}
+h1{font-size:clamp(2rem,5vw,2.5rem);line-height:1.1;letter-spacing:-.03em;color:var(--plum);margin:0 0 8px;font-weight:800}
+h2{font-size:1.25rem;color:var(--plum);margin:40px 0 8px;letter-spacing:-.02em}
+.meta{color:var(--muted);font-size:.875rem;margin:0 0 32px}
+p,li{color:var(--ink)}
+ul{padding-left:20px}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:.875rem}
+footer .in{max-width:760px;margin:0 auto;padding:24px;display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
 </style>
 </head>
 <body>
+<header class="top"><div class="in"><a class="brand" href="/">dev by <span>Vardah</span></a><a href="/">Back to the site</a></div></header>
 <main>
-  <h1>404</h1>
-  <p>This page doesn't exist. The rest of the site does.</p>
-  <a href="/">Back to dev by Vardah</a>
+<h1>Page not found</h1>
+<p class="meta">404</p>
+<p>This page doesn't exist. The rest of the site does.</p>
+<p><a href="/">Go to the homepage</a></p>
 </main>
+<footer><div class="in"><span>© 2026 dev by Vardah · Vardah Ahmad</span><span><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span></div></footer>
 </body>
 </html>

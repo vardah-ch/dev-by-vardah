@@ -1,122 +1,29 @@
-/* Motion layer: the 10 animation principles, added on top of the existing page.
-   Colours, layout and content are untouched. Everything here switches off for
-   visitors who ask for reduced motion, and hover effects only run on devices with a mouse. */
+/* Motion: one easing curve (--ease) and three durations (--t1 150ms, --t2 250ms, --t3 400ms),
+   defined in index.html. Only transform and opacity animate. Content is never hidden behind
+   an entrance animation, and everything below is off for visitors who ask for reduced motion. */
 
-:root{
-  --ease-io:cubic-bezier(.65,0,.35,1);          /* 06 slow in, slow out */
-  --ease-spring:cubic-bezier(.34,1.56,.64,1);   /* 05 follow through (overshoot, then settle) */
-  --ease-snap:cubic-bezier(.2,1.2,.3,1);        /* 09 snappy timing */
-}
+/* No intro curtain, no fade-up on every section, no floating cards: content is visible at once */
+.js .curtain{display:none!important}
+.js .reveal,.js .reveal-title,.js .fade,.js .stage{opacity:1!important;transform:none!important;clip-path:none!important;animation:none!important;transition-delay:0s!important}
+.js .h1 .w>span{transform:none!important;animation:none!important}
+.fcard>.in{animation:none!important}
 
 @media (prefers-reduced-motion:no-preference){
+  /* 1 Squash & stretch + 9 snappy timing: a small press on buttons and cards, never on text */
+  .btn,.mail,.cform button,.copy,.clink,.tile,.menu-btn{transition-property:transform,background-color,color,border-color,box-shadow;transition-duration:var(--t2);transition-timing-function:var(--ease)}
+  .btn:active,.mail:active,.cform button:active,.copy:active,.menu-btn:active{transform:scale(.97);transition-duration:var(--t1)}
+  .tile:active,.clink:active{transform:scale(.99);transition-duration:var(--t1)}
 
-  /* ---- 04 Pose to pose: the hero is built from clear key poses (start, overshoot, settle) ---- */
-  @keyframes rise{
-    0%{transform:translateY(108%) rotate(5deg)}
-    55%{transform:translateY(-6%) rotate(-1.2deg)}
-    78%{transform:translateY(2%) rotate(.3deg)}
-    100%{transform:none}
-  }
-  @keyframes stageIn{
-    0%{opacity:0;transform:translateY(46px) scale(.95)}
-    50%{opacity:1;transform:translateY(-9px) scale(1.012)}
-    75%{opacity:1;transform:translateY(3px) scale(.997)}
-    100%{opacity:1;transform:none}
-  }
-  @keyframes fadeUp{
-    0%{opacity:0;transform:translateY(24px)}
-    60%{opacity:1;transform:translateY(-4px)}
-    100%{opacity:1;transform:none}
-  }
+  /* 8 Secondary action: the arrow nudges with its button */
+  .btn svg,.tile .go{transition:transform var(--t2) var(--ease)}
 
-  /* ---- 07 Arcs + 01 Squash & stretch: floating cards travel on a curve and stretch as they speed up ---- */
-  @keyframes float{
-    0%,100%{transform:translate3d(0,0,0) scale(1,1)}
-    22%{transform:translate3d(8px,-9px,0) scale(.992,1.012)}
-    50%{transform:translate3d(0,-15px,0) scale(1,1)}
-    78%{transform:translate3d(-8px,-8px,0) scale(.992,1.012)}
-  }
+  /* 10 Clear feedback: invalid fields shake once, form status appears */
+  @keyframes shake{0%,100%{transform:none}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+  .shake{animation:shake var(--t3) var(--ease)}
+  @keyframes pop{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  .pop{animation:pop var(--t2) var(--ease)}
+}
 
-  /* ---- 06 Slow in, slow out + 05 follow through: sections ease in and overshoot slightly before settling ---- */
-  .js .reveal{
-    transition:opacity .7s var(--ease-io),transform .95s cubic-bezier(.3,1.2,.55,1);
-    transition-delay:calc(var(--i,0) * 60ms);
-  }
-  .js .reveal.settled{transition-delay:0s}          /* stagger only on the way in, never on hover */
-  .js .reveal-title{transition:clip-path 1s var(--ease-io),transform 1.1s cubic-bezier(.3,1.2,.55,1)}
-
-  /* ---- 09 Snappy timing: UI feedback is quick ---- */
-  .links a{transition-duration:.18s}
-  .chips li{transition:translate .2s var(--ease-spring),background .18s,color .18s,border-color .18s}
-  .btn{transition:translate .45s var(--ease),scale .2s var(--ease-spring),background .2s,color .2s,border-color .2s,box-shadow .25s}
-  .mail,.copy,.cform button,.menu-btn,.clink{transition-property:translate,scale,transform,background,color,border-color,box-shadow}
-
-  /* ---- 01 Squash & stretch + 02 anticipation: press = squash, release = stretch and settle ---- */
-  .btn:active,.mail:active,.cform button:active,.menu-btn:active,.copy:active,.clink:active,.tile:active{
-    scale:1.05 .9;transition:scale .08s ease-out;
-  }
-  .spring{animation:springOut .5s var(--ease-spring)}
-  @keyframes springOut{
-    0%{scale:1.05 .9}
-    35%{scale:.95 1.1}
-    65%{scale:1.025 .975}
-    100%{scale:1}
-  }
-
-  /* ---- 10 Exaggerated feedback ---- */
-  .fx-ring{position:fixed;z-index:360;pointer-events:none;border-radius:50%;border:3px solid var(--rose);width:20px;height:20px;margin:-10px 0 0 -10px}
-  .fx-dot{position:fixed;z-index:360;pointer-events:none;border-radius:50%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px}
-  .shake{animation:shake .5s cubic-bezier(.36,.07,.19,.97)}
-  @keyframes shake{
-    10%,90%{translate:-2px 0}20%,80%{translate:4px 0}30%,50%,70%{translate:-8px 0}40%,60%{translate:8px 0}
-  }
-  .pop{animation:popIn2 .55s var(--ease-spring)}
-  @keyframes popIn2{0%{scale:.4;opacity:0}55%{scale:1.2;opacity:1}100%{scale:1;opacity:1}}
-  .copy[data-state="done"] .done{display:inline-block;animation:popIn2 .55s var(--ease-spring)}
-  .links a.nav-pop{animation:navPop .5s var(--ease-spring)}
-  @keyframes navPop{0%{scale:.85 1.12}55%{scale:1.1 .94}100%{scale:1}}
-
-  /* ---- 05 Follow through: tilting cards overshoot when the pointer leaves, then settle ---- */
-  [data-tilt].settle{transition:transform .9s var(--ease-spring),box-shadow .5s,border-color .3s!important}
-  .frame.settle .screen{transition:transform .9s var(--ease-spring)!important}
-
-  @media (hover:hover){
-    /* ---- 02 Anticipation: a small wind-up dip before the element springs up ---- */
-    .btn:hover,.mail:hover,.cform button:hover,.copy:hover{animation:antic .5s var(--ease-spring)}
-    .tile:hover,.build:hover,.clink:hover{animation:anticCard .55s var(--ease-spring)}
-    @keyframes antic{0%{scale:1}20%{scale:1.035 .93}55%{scale:.985 1.055}100%{scale:1}}
-    @keyframes anticCard{0%{scale:1}18%{scale:.978}55%{scale:1.012}100%{scale:1}}
-
-    /* ---- 03 Staging the focus: the thing you point at stays bright, its neighbours step back ---- */
-    .bento:has(.tile:hover) .tile:not(:hover),
-    .bento:has(.tile:focus-visible) .tile:not(:focus-visible),
-    .builds:has(.build:hover) .build:not(:hover),
-    .toolbelt:has(.belt:hover) .belt:not(:hover),
-    .steps:has(.step:hover) .step:not(:hover),
-    .clinks:has(.clink:hover) .clink:not(:hover),
-    .svc-list:has(.svc:hover) .svc:not(:hover){opacity:.68;filter:saturate(.75);scale:.985}
-    .bento .tile,.builds .build,.toolbelt .belt,.steps .step,.clinks .clink,.svc-list .svc{
-      transition-property:transform,box-shadow,border-color,opacity,filter,scale,translate,background;
-    }
-    .links:hover a:not(:hover):not([aria-current="true"]){opacity:.65}
-
-    /* ---- 08 Secondary action: while the main thing moves, smaller parts react ---- */
-    .btn:hover svg{transform:none;animation:arrowArc .42s var(--ease-snap) forwards}      /* arrow moves on an arc */
-    @keyframes arrowArc{0%{translate:0 0}45%{translate:6px -3px}100%{translate:3px 0}}
-    .btn-primary:hover{box-shadow:0 22px 38px -12px rgba(110,31,51,.75)}
-    .build:hover .chips li{animation:wig .5s var(--ease-spring)}
-    .build:hover .chips li:nth-child(2){animation-delay:.04s}.build:hover .chips li:nth-child(3){animation-delay:.08s}
-    .build:hover .chips li:nth-child(4){animation-delay:.12s}.build:hover .chips li:nth-child(5){animation-delay:.16s}
-    @keyframes wig{0%{translate:0 0;rotate:0deg}40%{translate:0 -4px;rotate:-2.5deg}100%{translate:0 0;rotate:0deg}}
-    .textlink{border-bottom:0;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1.5px no-repeat}
-    .textlink:hover{animation:redraw .55s var(--ease-io)}                                  /* underline wipes out and redraws */
-    @keyframes redraw{
-      0%{background-size:100% 1.5px;background-position:100% 100%}
-      48%{background-size:0 1.5px;background-position:100% 100%}
-      52%{background-size:0 1.5px;background-position:0 100%}
-      100%{background-size:100% 1.5px;background-position:0 100%}
-    }
-  }
-  .js .tile.in .go{animation:goPop .6s .45s var(--ease-spring) backwards}                    /* arrow button pops in after the card lands */
-  @keyframes goPop{from{scale:0}60%{scale:1.25}to{scale:1}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
